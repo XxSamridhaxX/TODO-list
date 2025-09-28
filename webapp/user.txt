@@ -1,0 +1,74 @@
+superuser:
+admin
+admin
+
+user:
+RandomUser
+pass:asdfghjkl1234567890
+
+xyz
+xyzasdfghjkl1234567890
+
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])  # allow anyone to register
+def register_api(request):
+    serializer = RegisterSerializer(data=request.data)
+    if serializer.is_valid():
+        # Save new user
+        user = serializer.save()
+
+        # Authenticate user (using username + password from request)
+        username = serializer.validated_data.get("username")
+        password = serializer.validated_data.get("password")
+
+        user = authenticate(request, username=username, password=password)
+
+        if user:
+            # Create a session (this sets the sessionid cookie)
+            login(request, user)
+
+            return Response(
+                {
+                    "message": "User registered & logged in",
+                    "user": serializer.data,
+                },
+                status=201,
+            )
+
+    return Response(serializer.errors, status=400)
+
+
+credential: "include"
+esle chai request pathaune bela credentials pani include garera pathaucha 
+plus cookies hold pani garna laucha browser ma (csrf token)
+
+
+what .is_valid() do is that
+validates the incoming data acc to the model and populates the validated_data dict
+
+
+
+NOTE: BOTH LOGIN AND REGISTER are working fine and returning csrf and session id problem arrives when we go to other pages 
+
+
+
+9
+
+
+for def get_queryset(self):
+its built from mixin :-
+def list(self, request, *args, **kwargs):
+    queryset = self.filter_queryset(self.get_queryset())   # 1. Fetch data
+    serializer = self.get_serializer(queryset, many=True)  # 2. Serialize it
+    return Response(serializer.data) 
+
+
+in generic class view the post request is handeled by perform_create()
+def create(self, request, *args, **kwargs):
+    serializer = self.get_serializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    self.perform_create(serializer)
+    return Response(serializer.data, status=201)
+notice perform_create() is called after validation 

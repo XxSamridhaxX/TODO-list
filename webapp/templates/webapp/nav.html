@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-lg">
+  <div class="container-fluid d-flex justify-content-between">
+    <!-- Left side: Username or Anonymous -->
+    {% if user.is_authenticated %}
+    <span class="navbar-text fw-bold text-black"> {{ user.username }} </span>
+    {% else %}
+    <span class="navbar-text fw-bold text-muted"> Anonymous User </span>
+    {% endif %}
+
+    <!-- Right side: Login/Logout -->
+    <div>
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'logout' %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger btn-sm">
+          Logout
+        </button>
+      </formm
+      {% else %}
+      <a href="{% url 'login' %}" class="btn btn-primary btn-sm">Login</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

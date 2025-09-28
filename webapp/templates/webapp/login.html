@@ -1,0 +1,31 @@
+
+{% extends 'webapp/base.html' %}
+{% load widget_tweaks %}
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center mt-5" style="min-height: 80vh;">
+  <div class="col-md-6 col-lg-4">   <!-- controls the width -->
+    <div class="card shadow-sm p-4">
+      <h2 class="card-title mb-4 text-center">Login</h2>
+
+      <form method="post">
+        {% csrf_token %} 
+
+        <div class="mb-3">
+          <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+          {{ form.username|add_class:"form-control" }}
+        </div>
+
+        <div class="mb-3">
+          <label for="{{ form.password.id_for_label }}" class="form-label">Password</label>
+          {{ form.password|add_class:"form-control" }}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+    </div>
+    <p class="text-center mt-3">
+      <a href="{% url 'register' %}">Don't have an account? Register</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
